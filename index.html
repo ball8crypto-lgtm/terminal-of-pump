@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PUMP TERMINAL — ASCII Web</title>
+<style>
+  :root {
+    --bg: #0b0d10;
+    --fg: #d9e1ee;
+    --dim: #8a98b5;
+    --accent: #6ee7b7;
+    --warn: #f59e0b;
+    --bad: #ef4444;
+    --good: #22c55e;
+    --card: #12151b;
+    --link: #93c5fd;
+  }
+  .light {
+    --bg: #f8fafc;
+    --fg: #0b1220;
+    --dim: #53617d;
+    --accent: #0ea5e9;
+    --warn: #b45309;
+    --bad: #b91c1c;
+    --good: #15803d;
+    --card: #ffffff;
+    --link: #1d4ed8;
+  }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    display: grid; grid-template-rows: auto 1fr auto;
+  }
+  header, footer { padding: 12px 16px; background: var(--card); border-bottom: 1px solid #263044; }
+  footer { border-top: 1px solid #263044; border-bottom: none; font-size: 12px; color: var(--dim); }
+  h1 { margin: 0; letter-spacing: 1px; font-size: clamp(18px, 2.4vw, 22px); }
+  .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+  button, .chip {
+    background: #0f172a; color: var(--fg); border: 1px solid #263044; border-radius: 8px; padding: 8px 10px; cursor: pointer;
+  }
+  button:hover { filter: brightness(1.15); }
+  .chip { font-size: 12px; background: transparent; }
+
+  main { padding: 16px; display: grid; gap: 16px; grid-template-columns: 320px 1fr; }
+  .panel { background: var(--card); border: 1px solid #263044; border-radius: 12px; overflow: hidden; }
+  .panel h2 { margin: 0; padding: 10px 12px; background: #0f172a; border-bottom: 1px solid #263044; font-size: 14px; letter-spacing: .5px; color: var(--accent); }
+  .panel .body { padding: 12px; }
+  .art { white-space: pre; line-height: 1.1; font-size: 14px; }
+
+  .terminal { background: #05070a; border-top: 1px solid #263044; }
+  .term-body { height: 360px; overflow: auto; padding: 12px; white-space: pre-wrap; }
+  .term-line { color: var(--fg); }
+  .muted { color: var(--dim); }
+  .good { color: var(--good); }
+  .bad { color: var(--bad); }
+  .warn { color: var(--warn); }
+  .accent { color: var(--accent); }
+  .term-input { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #263044; background: #0b0f16; }
+  .term-input input { flex: 1; background: #0f172a; color: var(--fg); border: 1px solid #263044; border-radius: 8px; padding: 8px; }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
+  .stat { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; padding: 6px 8px; border: 1px dashed #263044; border-radius: 8px; }
+  .kbd { border: 1px solid #263044; padding: 2px 6px; border-radius: 6px; font-size: 12px; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .badge { border: 1px solid #263044; padding: 2px 6px; border-radius: 999px; font-size: 11px; }
+  .row { display: flex; justify-content: space-between; gap: 6px; }
+  .list { display: grid; gap: 8px; }
+  .mono { font-family: inherit; }
+  .hidden { display: none; }
+
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1># PUMP TERMINAL</h1>
+    <div class="toolbar">
+      <button id="btnTheme" title="Toggle theme (T)">Toggle Theme</button>
+      <button id="btnScan">Scan Mentions</button>
+      <button id="btnStatus">status solana</button>
+      <button id="btnDeep">deepdive solana --metrics</button>
+      <button id="btnCompose">compose --topic "Solana scaling & staking"</button>
+      <span class="chip">Compliance: <span id="mode" class="badge">strict</span></span>
+      <button id="btnCompliance">Toggle compliance</button>
+    </div>
+  </header>
+  <main>
+    <section class="panel">
+      <h2>ASCII Avatar</h2>
+      <div class="body">
+        <pre class="art">
+   _________
+  /           \
+ |   o     o   |
+ |      ∼      |
+ |    \___/    |
+ |-------------|
+ |#############|
+ |#############|
+  \___________/
+        </pre>
+      </div>
+    </section>
+    <section class="panel terminal">
+      <h2>Pseudo-CMD Console</h2>
+      <div id="term" class="term-body"></div>
+      <div class="term-input">
+        <span class="muted">C:\></span>
+        <input id="cmd" type="text" placeholder="type a command… (try: help)" />
+        <button id="run">Run</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>Tips: <span class="kbd">help</span> · <span class="kbd">scan</span> · <span class="kbd">status solana</span></span>
+  </footer>
+</body>
+</html>
